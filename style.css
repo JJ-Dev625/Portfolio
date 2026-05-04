@@ -1,0 +1,111 @@
+:root {
+    --navy: #1a3a5a;
+    --light-bg: #f4f7f6;
+    --accent: #3498db;
+    --text: #2c3e50;
+    --white: #ffffff;
+}
+
+/* Mobile First --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    background-color: var(--light-bg);
+    color: var(--text);
+}
+
+header {
+    background: linear-gradient(135deg, #2c3e50 0%, #1a3a5a 100%);
+    color: white;
+    padding: 2rem 1rem; /* Moins de padding sur mobile */
+    text-align: center;
+}
+
+.profile-pic {
+    width: 140px; /* Un peu plus petit sur mobile */
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+header h1 { 
+    margin: 10px 0; 
+    font-size: 1.5rem; /* Taille adaptée aux petits écrans */
+}
+
+main {
+    width: 90%; /* Prend presque toute la largeur sur mobile */
+    max-width: 1000px; /* Limite la largeur sur très grands écrans */
+    margin: 20px auto;
+}
+
+section {
+    background: var(--white);
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 8px;
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+/* Grille de compétences */
+ul {
+    padding-left: 20px;
+}
+
+/* Projets : Liste verticale par défaut */
+.project-card {
+    border-left: 5px solid var(--accent);
+    padding: 10px 15px;
+    margin: 15px 0;
+    background-color: #fafafa;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* --- Media Query pour Tablettes et PC (min-width: 768px) --- */
+@media (min-width: 768px) {
+    header {
+        padding: 4rem 1rem;
+    }
+
+    .profile-pic {
+        width: 180px;
+        height: 180px;
+    }
+
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    /* Organisation des projets en colonnes sur PC */
+    #projects {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Deux colonnes */
+        gap: 20px;
+    }
+
+    #projects h2 {
+        grid-column: span 2; /* Le titre prend toute la largeur */
+    }
+
+    section {
+        padding: 35px;
+    }
+}
